@@ -2,7 +2,7 @@ using System.Reflection;
 
 namespace AdventOfCode.Core;
 
-/// <summary>Descubre por reflexión todas las clases que implementan ISolution.</summary>
+/// <summary>Discovers via reflection every class that implements ISolution.</summary>
 public static class SolutionRegistry
 {
     private static readonly Lazy<IReadOnlyDictionary<int, ISolution>> _all = new(() =>

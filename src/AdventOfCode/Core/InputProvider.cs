@@ -3,8 +3,8 @@ using System.Net;
 namespace AdventOfCode.Core;
 
 /// <summary>
-/// Lee el input de Inputs/dayXX.txt. Si no existe y está definida la variable
-/// de entorno AOC_SESSION (cookie "session" de adventofcode.com), lo descarga y lo cachea.
+/// Reads the input from Inputs/dayXX.txt. If it doesn't exist and the AOC_SESSION
+/// environment variable is set (adventofcode.com "session" cookie), it downloads and caches it.
 /// </summary>
 public static class InputProvider
 {
@@ -21,7 +21,7 @@ public static class InputProvider
         if (!File.Exists(path))
         {
             if (suffix is not null)
-                throw new FileNotFoundException($"No existe el archivo {path}");
+                throw new FileNotFoundException($"File not found: {path}");
             await DownloadAsync(day, path);
         }
         return Normalize(await File.ReadAllTextAsync(path));
@@ -34,21 +34,21 @@ public static class InputProvider
         var session = Environment.GetEnvironmentVariable("AOC_SESSION");
         if (string.IsNullOrWhiteSpace(session))
             throw new FileNotFoundException(
-                $"No se encontró {path}. Pegá el input ahí o definí AOC_SESSION para descargarlo automáticamente.");
+                $"{path} not found. Paste the input there or set AOC_SESSION to download it automatically.");
 
         var handler = new HttpClientHandler { CookieContainer = new CookieContainer() };
         handler.CookieContainer.Add(new Uri("https://adventofcode.com"), new Cookie("session", session.Trim()));
         using var http = new HttpClient(handler);
         http.DefaultRequestHeaders.UserAgent.ParseAdd("aoc-dotnet-runner/1.0");
 
-        Console.WriteLine($"Descargando input del día {day}...");
+        Console.WriteLine($"Downloading input for day {day}...");
         var response = await http.GetAsync($"https://adventofcode.com/{Year}/day/{day}/input");
         response.EnsureSuccessStatusCode();
         Directory.CreateDirectory(InputsDir);
         await File.WriteAllTextAsync(path, await response.Content.ReadAsStringAsync());
     }
 
-    /// <summary>Busca la carpeta src/AdventOfCode/Inputs subiendo desde el directorio de ejecución.</summary>
+    /// <summary>Finds the src/AdventOfCode/Inputs folder by walking up from the execution directory.</summary>
     private static string FindInputsDir()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

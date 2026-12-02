@@ -1,8 +1,8 @@
 namespace AdventOfCode.Core;
 
 /// <summary>
-/// Contrato que implementa cada día. El input llega como texto crudo
-/// (sin el salto de línea final) para que cada día lo parsee como quiera.
+/// Contract implemented by each day. The input arrives as raw text
+/// (without the trailing newline) so each day can parse it however it wants.
 /// </summary>
 public interface ISolution
 {

@@ -1,16 +1,16 @@
 using System.Diagnostics;
 using AdventOfCode.Core;
 
-// Uso:
-//   dotnet run                    -> último día implementado
-//   dotnet run -- 3               -> día 3
-//   dotnet run -- 3 sample        -> día 3 con Inputs/day03.sample.txt
-//   dotnet run -- all             -> todos los días
+// Usage:
+//   dotnet run                    -> latest implemented day
+//   dotnet run -- 3               -> day 3
+//   dotnet run -- 3 sample        -> day 3 with Inputs/day03.sample.txt
+//   dotnet run -- all             -> all days
 
 var solutions = SolutionRegistry.All;
 if (solutions.Count == 0)
 {
-    Console.WriteLine("No hay soluciones implementadas todavía.");
+    Console.WriteLine("No solutions implemented yet.");
     return 1;
 }
 
@@ -22,7 +22,7 @@ IEnumerable<int> days = arg switch
     null => [solutions.Keys.Max()],
     "all" => solutions.Keys.Order(),
     _ when int.TryParse(arg, out var d) => [d],
-    _ => throw new ArgumentException($"Argumento inválido: {arg}")
+    _ => throw new ArgumentException($"Invalid argument: {arg}")
 };
 
 foreach (var day in days)
@@ -30,7 +30,7 @@ foreach (var day in days)
     var solution = SolutionRegistry.Get(day);
     if (solution is null)
     {
-        Console.WriteLine($"El día {day} no está implementado.");
+        Console.WriteLine($"Day {day} is not implemented.");
         continue;
     }
 
@@ -60,6 +60,6 @@ static void Run(string name, Func<object> part)
     }
     catch (NotImplementedException)
     {
-        Console.WriteLine($"  {name}: (sin implementar)");
+        Console.WriteLine($"  {name}: (not implemented)");
     }
 }

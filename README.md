@@ -1,65 +1,65 @@
 # Advent of Code 2026 — C# / .NET 8
 
-Todos los comandos se ejecutan desde la raíz del proyecto (la carpeta `AdventOfCode2026`).
+All commands are run from the project root (the `AdventOfCode2026` folder).
 
-## Estructura
+## Structure
 
 ```
 src/AdventOfCode/
-  Core/ISolution.cs        contrato de cada día (Part1 / Part2)
-  Core/InputProvider.cs    lee Inputs/dayXX.txt o lo descarga con AOC_SESSION
+  Core/ISolution.cs        contract for each day (Part1 / Part2)
+  Core/InputProvider.cs    reads Inputs/dayXX.txt or downloads it with AOC_SESSION
   Core/Extensions.cs       helpers: Lines(), Blocks(), Grid(), Ints(), Longs(), Point
-  Days/DayXX.cs            ← ACÁ ESCRIBÍS LAS SOLUCIONES
-  Inputs/                  ← ACÁ VAN LOS INPUTS (ignorados por git)
+  Days/DayXX.cs            ← YOUR SOLUTIONS GO HERE
+  Inputs/                  ← INPUTS GO HERE (ignored by git)
 tests/AdventOfCode.Tests/
-  Days/DayXXTests.cs       tests con el ejemplo del enunciado
+  Days/DayXXTests.cs       tests with the puzzle example
 ```
 
 ---
 
-## Paso a paso para resolver un día
+## Step by step to solve a day
 
-El ejemplo usa el día 2. Para el día 1 saltá el paso 1, porque `Day01.cs` ya existe.
+The example uses day 2. For day 1 skip step 1, because `Day01.cs` already exists.
 
-### 1. Crear los archivos del día
+### 1. Create the day's files
 
 ```bash
 ./new-day.sh 2
 ```
 
-Crea tres archivos:
+It creates three files:
 
-| Archivo | Para qué sirve |
+| File | What it's for |
 |---|---|
-| `src/AdventOfCode/Days/Day02.cs` | tu solución |
-| `tests/AdventOfCode.Tests/Days/Day02Tests.cs` | test con el ejemplo |
-| `src/AdventOfCode/Inputs/day02.sample.txt` | el ejemplo del enunciado |
+| `src/AdventOfCode/Days/Day02.cs` | your solution |
+| `tests/AdventOfCode.Tests/Days/Day02Tests.cs` | test with the example |
+| `src/AdventOfCode/Inputs/day02.sample.txt` | the puzzle example |
 
-### 2. Poner el input
+### 2. Add the input
 
-Hay dos inputs distintos:
+There are two different inputs:
 
-**a) El ejemplo del enunciado**: es el bloque de texto chico que aparece en la página del problema.
-Copialo y pegalo tal cual en:
+**a) The puzzle example**: the small block of text that appears on the puzzle page.
+Copy it and paste it as-is into:
 
 ```
 src/AdventOfCode/Inputs/day02.sample.txt
 ```
 
-**b) Tu input real**: abrí `https://adventofcode.com/2026/day/2/input`, copiá todo
-(`Cmd+A`, `Cmd+C`) y pegalo en un archivo nuevo:
+**b) Your real input**: open `https://adventofcode.com/2026/day/2/input`, copy everything
+(`Cmd+A`, `Cmd+C`) and paste it into a new file:
 
 ```
 src/AdventOfCode/Inputs/day02.txt
 ```
 
-> El nombre lleva dos dígitos: `day02.txt`, no `day2.txt`.
+> The name uses two digits: `day02.txt`, not `day2.txt`.
 
-También podés hacer que el input real se descargue solo (ver [Descarga automática](#descarga-automática-del-input-opcional)).
+You can also have the real input downloaded automatically (see [Automatic download](#automatic-input-download-optional)).
 
-### 3. Escribir la solución
+### 3. Write the solution
 
-Abrí `src/AdventOfCode/Days/Day02.cs`:
+Open `src/AdventOfCode/Days/Day02.cs`:
 
 ```csharp
 public class Day02 : ISolution
@@ -68,7 +68,7 @@ public class Day02 : ISolution
 
     public object Part1(string input)
     {
-        var lines = input.Lines();          // input = contenido del .txt, sin el salto final
+        var lines = input.Lines();          // input = contents of the .txt, without the trailing newline
         throw new NotImplementedException();
     }
 
@@ -79,102 +79,102 @@ public class Day02 : ISolution
 }
 ```
 
-- `input` trae el archivo completo como `string`.
-- Devolvé el resultado con `return`, sea `int`, `long` o `string`.
-- Mientras una parte tenga el `throw new NotImplementedException()`, el programa la muestra como "(sin implementar)".
+- `input` holds the whole file as a `string`.
+- Return the result with `return`, whether it's an `int`, `long` or `string`.
+- While a part still has `throw new NotImplementedException()`, the program shows it as "(not implemented)".
 
-Helpers disponibles (en `Core/Extensions.cs`):
+Available helpers (in `Core/Extensions.cs`):
 
 ```csharp
-input.Lines()     // string[] con una línea por elemento
-input.Blocks()    // string[] de bloques separados por línea en blanco
-input.Grid()      // char[][] para mapas o grillas
-"a=3, b=-4".Ints()  // int[] { 3, -4 } (también existe Longs())
-new Point(x, y)   // con +, -, Manhattan, TurnLeft/Right, Point.Cardinal, InBounds(grid)
+input.Lines()     // string[] with one line per element
+input.Blocks()    // string[] of blocks separated by a blank line
+input.Grid()      // char[][] for maps or grids
+"a=3, b=-4".Ints()  // int[] { 3, -4 } (Longs() also exists)
+new Point(x, y)   // with +, -, Manhattan, TurnLeft/Right, Point.Cardinal, InBounds(grid)
 ```
 
-### 4. Probar con el ejemplo
+### 4. Try it with the example
 
 ```bash
 dotnet run --project src/AdventOfCode -- 2 sample
 ```
 
-Usa `day02.sample.txt`. Compará lo que imprime con la respuesta del ejemplo en el enunciado.
+It uses `day02.sample.txt`. Compare the output with the example answer in the puzzle.
 
-### 5. Correr con tu input real
+### 5. Run it with your real input
 
 ```bash
 dotnet run --project src/AdventOfCode -- 2
 ```
 
-Salida:
+Output:
 
 ```
 == Day 02
   Part 1: 12345                (1.23 ms)
-  Part 2: (sin implementar)
+  Part 2: (not implemented)
 ```
 
-Copiá el número en la página de AoC y enviálo. Después aparece la parte 2: implementá `Part2`
-en el mismo archivo y repetí los pasos 4 y 5.
+Copy the number into the AoC page and submit it. Part 2 then appears: implement `Part2`
+in the same file and repeat steps 4 and 5.
 
-> **La parte 2 usa el mismo input que la parte 1**, así que no hay que agregar nada: `day02.txt`
-> sirve para las dos. Si el enunciado de la parte 2 trae un ejemplo distinto, guardalo en
-> `day02.sample2.txt` y corrélo con `dotnet run --project src/AdventOfCode -- 2 sample2`.
+> **Part 2 uses the same input as part 1**, so there's nothing to add: `day02.txt`
+> works for both. If part 2 comes with a different example, save it as
+> `day02.sample2.txt` and run it with `dotnet run --project src/AdventOfCode -- 2 sample2`.
 
-> Si la solución tarda mucho, corréla en modo Release:
+> If the solution is slow, run it in Release mode:
 > `dotnet run -c Release --project src/AdventOfCode -- 2`
 
-### 6. (Opcional) Dejar un test
+### 6. (Optional) Add a test
 
-En `tests/AdventOfCode.Tests/Days/Day02Tests.cs`:
+In `tests/AdventOfCode.Tests/Days/Day02Tests.cs`:
 
-1. Reemplazá `TODO` por el ejemplo del enunciado.
-2. Cambiá `"0"` por la respuesta esperada.
-3. Borrá el `(Skip = "...")` del `[Fact]`.
+1. Replace `TODO` with the puzzle example.
+2. Change `"0"` to the expected answer.
+3. Remove the `(Skip = "...")` from the `[Fact]`.
 
 ```bash
 dotnet test
 ```
 
-Así, si después refactorizás, sabés que no rompiste nada.
+That way, if you refactor later, you know you didn't break anything.
 
 ---
 
-## Comandos útiles
+## Useful commands
 
 ```bash
-dotnet run --project src/AdventOfCode               # último día implementado
-dotnet run --project src/AdventOfCode -- 5          # día 5 con input real
-dotnet run --project src/AdventOfCode -- 5 sample   # día 5 con day05.sample.txt
-dotnet run --project src/AdventOfCode -- all        # todos los días
-dotnet test                                         # todos los tests
+dotnet run --project src/AdventOfCode               # latest implemented day
+dotnet run --project src/AdventOfCode -- 5          # day 5 with real input
+dotnet run --project src/AdventOfCode -- 5 sample   # day 5 with day05.sample.txt
+dotnet run --project src/AdventOfCode -- all        # all days
+dotnet test                                         # all tests
 ```
 
-El segundo argumento elige el archivo: `-- 5 foo` lee `Inputs/day05.foo.txt`. Sirve para tener
-varios ejemplos, por ejemplo `day05.sample2.txt`.
+The second argument picks the file: `-- 5 foo` reads `Inputs/day05.foo.txt`. Useful for keeping
+several examples, e.g. `day05.sample2.txt`.
 
-### Desde VS Code
+### From VS Code
 
-- **Terminal integrada**: `` Ctrl+` `` abre la terminal y ahí corrés los comandos de arriba.
-- **Debug**: poné un breakpoint en `DayXX.cs`, abrí *Run and Debug*, elegí *C#* y pasá los argumentos
-  (por ejemplo `2 sample`) en el `launch.json` que genera:
+- **Integrated terminal**: `` Ctrl+` `` opens the terminal, where you run the commands above.
+- **Debug**: set a breakpoint in `DayXX.cs`, open *Run and Debug*, choose *C#* and pass the arguments
+  (e.g. `2 sample`) in the generated `launch.json`:
   `"args": ["2", "sample"]`.
 
 ---
 
-## Descarga automática del input (opcional)
+## Automatic input download (optional)
 
-1. Entrá a adventofcode.com con tu cuenta.
-2. Abrí las DevTools (`Cmd+Option+I`) → *Application* → *Cookies* → `https://adventofcode.com`.
-3. Copiá el valor de la cookie `session`.
-4. Agregá esta línea a tu `~/.zshrc` (después abrí una terminal nueva):
+1. Log in to adventofcode.com with your account.
+2. Open DevTools (`Cmd+Option+I`) → *Application* → *Cookies* → `https://adventofcode.com`.
+3. Copy the value of the `session` cookie.
+4. Add this line to your `~/.zshrc` (then open a new terminal):
 
    ```bash
-   export AOC_SESSION=el_valor_que_copiaste
+   export AOC_SESSION=the_value_you_copied
    ```
 
-A partir de ahí, si `dayXX.txt` no existe, el programa lo descarga y lo guarda la primera vez que
-corrés el día. La cookie dura alrededor de un mes. Si la descarga falla, renovála.
+From then on, if `dayXX.txt` doesn't exist, the program downloads and saves it the first time
+you run that day. The cookie lasts about a month. If the download fails, renew it.
 
-> Los archivos de `Inputs/` están en `.gitignore`: AoC pide no publicar los inputs personales.
+> The files in `Inputs/` are in `.gitignore`: AoC asks that personal inputs not be published.
