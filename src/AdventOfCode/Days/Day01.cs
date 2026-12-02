@@ -6,6 +6,10 @@ public class Day01 : ISolution
 {
     public int Day => 1;
 
+    /// <summary>
+    /// Part 1: the input is a list of numbers, one per line. Find the 3 values that
+    /// appear most often and return the product of those 3 values.
+    /// </summary>
     public object Part1(string input)
     {
         var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
@@ -31,6 +35,10 @@ public class Day01 : ISolution
         return top3.Select(x => int.Parse(x.Key)).Aggregate((a, b) => a * b);
     }
 
+    /// <summary>
+    /// Part 2: same list, but take the 3 values that appear least often and return
+    /// the product of those 3 values.
+    /// </summary>
     public object Part2(string input)
     {
         var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
