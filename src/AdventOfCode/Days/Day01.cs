@@ -8,7 +8,7 @@ public class Day01 : ISolution
 
     public object Part1(string input)
     {
-        var lines = input.Lines();
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
         var dict = new Dictionary<string, int>();
 
@@ -33,7 +33,7 @@ public class Day01 : ISolution
 
     public object Part2(string input)
     {
-        var lines = input.Lines();
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
         var dict = new Dictionary<string, int>();
 

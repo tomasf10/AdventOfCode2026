@@ -8,14 +8,34 @@ public class Day01Tests
     private readonly Day01 _sut = new();
 
     private const string Sample = """
-        TODO
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
         """;
 
-    [Fact(Skip = "Completar con el ejemplo del enunciado")]
+    [Fact]
     public void Part1_Sample() =>
-        Assert.Equal("0", _sut.Part1(InputProvider.Normalize(Sample)).ToString());
+        Assert.Equal("186276", _sut.Part1(InputProvider.Normalize(Sample)).ToString());
 
-    [Fact(Skip = "Completar con el ejemplo del enunciado")]
+    [Fact]
     public void Part2_Sample() =>
-        Assert.Equal("0", _sut.Part2(InputProvider.Normalize(Sample)).ToString());
+        Assert.Equal("193050", _sut.Part2(InputProvider.Normalize(Sample)).ToString());
 }
