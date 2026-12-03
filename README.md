@@ -1,4 +1,4 @@
-# Advent of Code 2026 — C# / .NET 8
+# Advent of Code 2026 — C# / .NET 10
 
 All commands are run from the project root (the `AdventOfCode2026` folder).
 
