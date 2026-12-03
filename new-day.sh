@@ -9,9 +9,10 @@ src="src/AdventOfCode/Days/Day$dd.cs"
 test="tests/AdventOfCode.Tests/Days/Day${dd}Tests.cs"
 
 [[ -e "$src" ]] && { echo "$src already exists"; exit 1; }
+[[ -e "$test" ]] && { echo "$test already exists"; exit 1; }
 
-sed -e "s/Day01/Day$dd/g" -e "s/Day => 1;/Day => $day;/" src/AdventOfCode/Days/Day01.cs > "$src"
-sed -e "s/Day01/Day$dd/g" tests/AdventOfCode.Tests/Days/Day01Tests.cs > "$test"
+sed -e "s/__DD__/$dd/g" -e "s/__DAY__/$day/g" templates/Day.cs.template > "$src"
+sed -e "s/__DD__/$dd/g" -e "s/__DAY__/$day/g" templates/DayTests.cs.template > "$test"
 touch "src/AdventOfCode/Inputs/day$dd.sample.txt"
 
 echo "Created: $src"

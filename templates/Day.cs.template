@@ -1,0 +1,28 @@
+using AdventOfCode.Core;
+
+namespace AdventOfCode.Days;
+
+public class Day__DD__ : ISolution
+{
+    public int Day => __DAY__;
+
+    /// <summary>
+    /// Part 1: TODO
+    /// </summary>
+    public object Part1(string input)
+    {
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+
+        throw new NotImplementedException();
+    }
+
+    /// <summary>
+    /// Part 2: TODO
+    /// </summary>
+    public object Part2(string input)
+    {
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+
+        throw new NotImplementedException();
+    }
+}

@@ -1,0 +1,21 @@
+using AdventOfCode.Core;
+using AdventOfCode.Days;
+
+namespace AdventOfCode.Tests.Days;
+
+public class Day__DD__Tests
+{
+    private readonly Day__DD__ _sut = new();
+
+    private const string Sample = """
+        TODO: paste the example here
+        """;
+
+    [Fact]
+    public void Part1_Sample() =>
+        Assert.Equal("TODO", _sut.Part1(InputProvider.Normalize(Sample)).ToString());
+
+    [Fact]
+    public void Part2_Sample() =>
+        Assert.Equal("TODO", _sut.Part2(InputProvider.Normalize(Sample)).ToString());
+}
