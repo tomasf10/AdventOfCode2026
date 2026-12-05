@@ -84,65 +84,9 @@ public class Day05 : ISolution
     /// </summary>
     public object Part2(string input)
     {
-        var buttons = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
-        var dict = new Dictionary<int, string>();
-        var validOperations = 0;
-        foreach(var button1 in buttons)
-        {
-            if (!(button1.Contains("*") || button1.Contains("/") || button1.Contains("oct") || button1.Contains("bksp"))) {
-                foreach(var button2 in buttons)
-                {
-                    foreach(var button3 in buttons)
-                    {
-                        try
-                        {
-                            var buttonsOption = new string[] {button1, button2, button3 };
-                            var result = 0;
-                            foreach(var b in buttonsOption)
-                            {
-                                switch (b)
-                                {
-                                    case string s when s.Contains("*"):
-                                        Multiply(b, ref result);
-                                        break;
-                                    case string s when s.Contains("/"):
-                                        Divide(b, ref result);
-                                        break;
-                                    case string s when s.Contains("->"):
-                                        Replace(b, ref result);
-                                        break;
-                                    case string s when s.Contains("oct"):
-                                        ToOctal(ref result);
-                                        break;
-                                    case string s when s.Contains("bksp"):
-                                        RemoveRightmostDigit(ref result);
-                                        break;
-                                    default:
-                                        Append(b, ref result);
-                                        break;
-                                }
-                            }
-
-                            if (result != 0 && !dict.ContainsKey(result))
-                            {
-                                dict.Add(result, $"{result}: {button1} {button2} {button3}");
-                                validOperations++;
-                            }
-                        }
-                        catch (Exception e)
-                        {
-                            Console.WriteLine($"🚨 ERROR - {button1} {button2} {button3} : {e}");
-                        }
-                    }
-                }
-            }
-        }
-        
-
-        Console.WriteLine($"keys count: {dict.Keys.Count}");
-
-        return dict.Select(kvp => kvp.Key).Sum();
+        throw new NotImplementedException();
     }
 
     private void Append(string button, ref int result)
